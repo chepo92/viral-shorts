@@ -38,20 +38,20 @@ On top sits a **titles layer**: a label, a title whose key word gets highlighted
 
 ## Start from zero
 
-You install just one thing by hand: Claude Code. Everything else (Git, Node, ffmpeg, Python, the project and its dependencies) Claude installs for you.
+You install just one thing by hand: Any agent you want (Claude Code, Codex, OpenCode, Open Router, etc). Everything else (Git, Node, ffmpeg, Python, the project and its dependencies) the agent installs for you.
 
-**1. Install Claude Code.** You need a Claude account (Pro or Max plan). Pick one:
+**1. Install Agent.** You may need a paid account. Pick one:
 - **Desktop app:** download it from [claude.ai/download](https://claude.ai/download) and open the **Code** tab.
 - **Terminal:** on macOS or Linux paste `curl -fsSL https://claude.ai/install.sh | bash`. On Windows follow [the official guide](https://docs.claude.com/en/docs/claude-code/setup). Then type `claude`.
 
-**2. Open Claude Code in any folder**, for example your Desktop. The project will be downloaded there.
+**2. Open the agent in any folder**, for example your Desktop. The project will be downloaded there.
 
-**3. Paste the setup prompt** of the style you want: copy the block in [prompts/setup-flat2d.md](prompts/setup-flat2d.md), [prompts/setup-3d.md](prompts/setup-3d.md) or [prompts/setup-2.5d_cartoon.md](prompts/setup-2.5d_cartoon.md) and send it. Claude installs whatever is missing, downloads the project and makes you a basic test animation (no voice). It opens in a preview in your browser (http://localhost:3002 for Flat 2D, http://localhost:3003 for 3D, http://localhost:3004 for cartoon, or the one it tells you if that port is busy): when it plays, you're ready. It ends with a summary of what it did and how to get familiar with the project. If at some point it needs your computer's password, it tells you what to paste and where.
+**3. Paste the setup prompt** of the style you want: copy the block in [prompts/setup-flat2d.md](prompts/setup-flat2d.md), [prompts/setup-3d.md](prompts/setup-3d.md) or [prompts/setup-2.5d_cartoon.md](prompts/setup-2.5d_cartoon.md) and send it. The agent installs whatever is missing, downloads the project and makes you a basic test animation (no voice). It opens in a preview in your browser (http://localhost:3002 for Flat 2D, http://localhost:3003 for 3D, http://localhost:3004 for cartoon, or the one it tells you if that port is busy): when it plays, you're ready. It ends with a summary of what it did and how to get familiar with the project. If at some point it needs your computer's password, it tells you what to paste and where.
 
-**4. Make your video**: open a new chat in Claude Code in the `viral-claude-shorts` folder, drag the script's audio in and say what you want, for example *"anima este audio, la idea es explicar por qué el pan se pone duro"* (add *"en 3D"* or *"en 2.5D"* for those styles). The project's `CLAUDE.md` tells Claude the whole process, and it does it in one go: it designs an art plan (every object, set and camera move), checks a storyboard itself and delivers `videos/<topic>/final.mp4` with the preview link and the storyboard, so you can ask for changes by panel number. Want more control (assets, colors, specific scenes)? Use the template in [prompts/production.md](prompts/production.md).
+**4. Make your video**: open a new agent chat in the `viral-shorts` folder, drag the script's audio in and say what you want, for example *"animate this audio, the idea is to explain the process etc.."* (add *"in 3D"* or *"in 2.5D"* for those styles). The project's `AGENTS.md` (or `CLAUDE.md`) tells the agent the whole process, and it does it in one go: it designs an art plan (every object, set and camera move), checks a storyboard itself and delivers `videos/<topic>/final.mp4` with the preview link and the storyboard, so you can ask for changes by panel number. Want more control (assets, colors, specific scenes)? Use the template in [prompts/production.md](prompts/production.md).
 
 <details>
-<summary>Doing it by hand, without Claude Code</summary>
+<summary>Doing it by hand, without agent</summary>
 
 With Git, Node 22.18+, ffmpeg and Python 3.10 to 3.14 installed (3.15 can't install the transcription yet: use `python3.12` in its place), from the repo folder:
 
@@ -111,7 +111,7 @@ styles/          flat2d/ — adapter, engine, theme, library, INSTALL.md, USAGE.
 videos/<topic>/  audio.wav, plan.md, world.ts, world3d.ts or world-cartoon.ts, world.json, world.png, scenes.json, visuals.ts, visuals3d.ts or visuals-cartoon.ts, storyboard.png, final.mp4, report.md
                  blue-sky/, aviones/, detail-demo/ (simple + textured 3D, no voice) and cartoon-demo/ (cartoon, no voice) are the examples; hello/, hello-3d/ and hello-cartoon/ are the setups' test animations (made on your computer)
 prompts/         setup-flat2d.md, setup-3d.md, setup-2.5d_cartoon.md, production.md
-CLAUDE.md        what Claude reads in every chat here: a short request with an audio runs the whole production process
+CLAUDE.md / AGENTS.md           what the agent reads in every chat here: a short request with an audio runs the whole production process
 ```
 
 ## References
