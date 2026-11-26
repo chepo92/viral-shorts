@@ -11,6 +11,9 @@ It's all code and it renders locally: no paid templates, no stock footage, nothi
 | [Flat 2D](styles/flat2d/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + SVG + GSAP) | flat, saturated vector: science, fun facts, explainers |
 | [3D](styles/3d/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) + [Three.js](https://threejs.org) | low-poly with textured heroes (fur, wood, soil): physics, machines, vehicles, animals, "how it works" with volume |
 | [2.5D cartoon](styles/2.5d_cartoon/USAGE.md) | the 3D engine + [postprocessing](https://github.com/pmndrs/postprocessing) | 2.5D: flat drawn characters in a painted 3D world, ink lines, day or golden hour, lens blur: stories with people (history, everyday situations, anecdotes) |
+| [SciViz 2D](styles/sciviz-2d/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + SVG + GSAP) | obsidian lab, subtle grid, glass cards and SVG glow: high-quality science communication with math-generated SVG and no heavy assets |
+| [BioSci 2D](styles/biosci-2d/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + SVG + GSAP) | rounded medical illustration with dark outlines, radial-gradient volume, HUD panels and semantic color (green normal, orange alert, blue signal): cells, organs and lab tubes |
+| [8-bit](styles/8bit/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + SVG + GSAP) | retro arcade pixel-art: code-generated sprites, hard shadows, RPG dialog boxes, segmented HP/ATP bars and pixel oscilloscopes for crisp science explainers |
 
 More styles are coming.
 
