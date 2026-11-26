@@ -3,8 +3,7 @@ node_modules/
 .venv/
 __pycache__/
 # private visual references: never upload the screenshots (root 8bit/ folder only; styles/8bit/ is code)
-/8bit/
-references/
+/8bit/references/
 # private: presentation scripts for each video
 presentacion/
 # intermediate files the scripts regenerate
@@ -39,6 +38,10 @@ videos/cartoon-demo/storyboard.md
 videos/cartoon-demo/world.md
 videos/cartoon-demo/world.png
 videos/cartoon-demo/*.mp4
+
+videos/test-biosci/
+videos/test-sciviz/
+videos/test-8bit/
 # the setup's test animation: everyone makes their own
 videos/hello/
 videos/hello-3d/
