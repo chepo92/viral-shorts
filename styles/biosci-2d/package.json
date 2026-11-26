@@ -1,0 +1,15 @@
+{
+  "name": "style-biosci-2d",
+  "private": true,
+  "type": "module",
+  "description": "BioSci 2D style: rounded medical illustration, semantic color and HUD data cards, all procedural SVG (HTML + SVG + GSAP). Reads videos/<topic>/scenes.json and animates it.",
+  "scripts": {
+    "preview": "hyperframes preview project",
+    "render": "hyperframes render project"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.166"
+  }
+}

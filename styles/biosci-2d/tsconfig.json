@@ -1,0 +1,17 @@
+{
+  // The browser side: theme, library, engine and each video's world.ts + visuals.ts are plain scripts that share
+  // globals (the adapter strips their types with esbuild before the page loads them).
+  // Only videos/test-biosci is included: its files use the BIO globals, not flat2d's (both styles use world.ts/visuals.ts).
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "module": "preserve",
+    "moduleDetection": "legacy",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["gsap"]
+  },
+  "include": ["globals.d.ts", "theme.ts", "library.ts", "engine.ts", "../../videos/test-biosci/world.ts", "../../videos/test-biosci/visuals.ts", "../../videos/test-biosci/src/world.ts", "../../videos/test-biosci/src/visuals.ts"]
+}
