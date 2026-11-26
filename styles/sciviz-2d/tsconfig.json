@@ -1,0 +1,17 @@
+{
+  // The browser side: theme, library, domain generators, engine and each video's world-sci.ts + visuals-sci.ts are
+  // plain scripts that share globals (the adapter strips their types with esbuild before the page loads them).
+  // Only *-sci.ts video files are included: each style has its own globals, so styles must not type-check each other's videos.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "module": "preserve",
+    "moduleDetection": "legacy",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["gsap"]
+  },
+  "include": ["globals.d.ts", "theme.ts", "library.ts", "domains/*.ts", "engine.ts", "../../videos/*/world-sci.ts", "../../videos/*/visuals-sci.ts", "../../videos/*/src/world-sci.ts", "../../videos/*/src/visuals-sci.ts"]
+}
