@@ -3,7 +3,9 @@ node_modules/
 .venv/
 __pycache__/
 # private visual references: never upload the screenshots (root 8bit/ folder only; styles/8bit/ is code)
-/8bit/references/
+styles/sciviz-2d/references/
+styles/biosci-2d/references/
+styles/8bit/references/
 # private: presentation scripts for each video
 presentacion/
 # intermediate files the scripts regenerate
