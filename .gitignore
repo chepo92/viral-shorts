@@ -2,6 +2,9 @@
 node_modules/
 .venv/
 __pycache__/
+# private visual references: never upload the screenshots (root 8bit/ folder only; styles/8bit/ is code)
+/8bit/
+references/
 # private: presentation scripts for each video
 presentacion/
 # intermediate files the scripts regenerate
@@ -18,6 +21,9 @@ videos/*/music.wav
 styles/flat2d/project/
 styles/3d/project/
 styles/2.5d_cartoon/project/
+styles/sciviz-2d/project/
+styles/biosci-2d/project/
+styles/8bit/project/
 # the example ships only what Claude needs (scenes.json, visuals.ts, words.json, storyboard.png): its voice stays local
 videos/blue-sky/audio.*
 videos/blue-sky/analysis.*
