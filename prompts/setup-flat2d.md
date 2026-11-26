@@ -18,11 +18,11 @@ I want to set up the project https://github.com/hans1801/viral-claude-shorts on 
    - transcription: a `.venv` environment at the root with `faster-whisper`, made with a Python from 3.10 to 3.14: `python3 -m venv .venv` if `python3 --version` is in that range, otherwise `python3.12 -m venv .venv` (on Windows `py -3.12 -m venv .venv`); then its `pip install faster-whisper`;
    - TypeScript checks: `npm install` at the root;
    - style: `npm install` inside `styles/flat2d`, and check that `npx hyperframes --version` says 0.8.166.
-5. Make me a basic 2D animation with no voice (about 6 seconds) to test that everything works. First read `styles/flat2d/USAGE.md` and look at the example in `videos/blue-sky/` (`scenes.json` and `visuals.ts`). Then, in `videos/hello/`:
-   - write `scenes.json` with style `flat2d`, fps 30 and `"duration": 6`, and 2 or 3 scenes with short Spanish titles (for example "¡Todo listo!"). There is no voice, so instead of word indices every scene after the first gives its start in seconds with `"t0"`, and every key its moment with `"t"`;
-   - write `visuals.ts` with `defineVisuals({ ... })`: cheerful and simple, inside the safe zone (x 80–1000, y 160–1600), with the library's flat pieces (for example a check mark that pops in, the sun, confetti made of flat shapes);
+5. Make me a basic 2D animation with no voice (about 6 seconds) to test that everything works. First read `styles/flat2d/USAGE.md` and look at the example in `videos/blue-sky/` (`src/scenes.json` and `src/visuals.ts`). Then, in `videos/hello/`:
+   - write `src/scenes.json` with style `flat2d`, fps 30 and `"duration": 6`, and 2 or 3 scenes with short Spanish titles (for example "¡Todo listo!"). There is no voice, so instead of word indices every scene after the first gives its start in seconds with `"t0"`, and every key its moment with `"t"`;
+   - write `src/visuals.ts` with `defineVisuals({ ... })`: cheerful and simple, inside the safe zone (x 80–1000, y 160–1600), with the library's flat pieces (for example a check mark that pops in, the sun, confetti made of flat shapes);
    - validate it with `node core/scenes.ts videos/hello` and `npm run typecheck`, fixing it until there are no errors;
-   - make the storyboard with `node core/storyboard.ts videos/hello`, look at `videos/hello/storyboard.png` yourself, fix whatever looks wrong and show it to me.
+   - make the storyboard with `node core/storyboard.ts videos/hello`, look at `videos/hello/validation/storyboard.png` yourself, fix whatever looks wrong and show it to me.
 6. Open the preview with `node core/preview.ts videos/hello`. It tries http://localhost:3002 first; if another program is using that port, it opens on the next free one and prints a note. Use the link it prints, and if it isn't 3002, tell me in one line why.
 7. If something fails, fix it without changing the style's technique and tell me what you changed.
 8. **Always** finish with this summary, even if something failed or you had to stop halfway (then start it with what's missing and the exact step to finish it). Write it in my language, for someone who has never programmed: short lines, no jargon, and every command in its own block so I can copy it.
@@ -31,7 +31,7 @@ I want to set up the project https://github.com/hans1801/viral-claude-shorts on 
      `node core/preview.ts videos/hello --stop` and `node core/preview.ts videos/hello`.
    - **Get familiar (5 minutes):**
      - watch the example in the preview, one command each (the preview switches to that video): `node core/preview.ts videos/blue-sky` (why the sky is blue);
-     - open `videos/blue-sky/storyboard.png`: that's the storyboard, one picture per scene, that I get with each video so I can ask for changes by panel number;
+     - open `videos/blue-sky/validation/storyboard.png`: that's the storyboard, one picture per scene, that I get with each video so I can ask for changes by panel number;
      - the folder that matters is `videos/`: each video lives in its own folder (`videos/<topic>/`), my audio goes in and `final.mp4` comes out. I don't need to touch anything else;
      - Claude makes each video in one go, without stopping to ask: it designs what gets drawn, checks it and gives me `final.mp4`, the preview link and the storyboard. Then I ask for changes if I want them.
    - **Next step:** have the script's audio ready (recorded or generated), open a NEW chat in Claude Code in the project folder, drag the audio in and say what I want (for example "anima este audio, la idea es…"); the project already tells Claude the whole process. That chat will find the preview already open (or open it again if it's closed).

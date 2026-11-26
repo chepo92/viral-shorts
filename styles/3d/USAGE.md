@@ -1,6 +1,6 @@
 # 3D: usage
 
-![example storyboard](../../videos/aviones/storyboard.png)
+![example storyboard](../../videos/aviones/validation/storyboard.png)
 
 3D made entirely with code, in two levels you mix **per object**:
 - **Simple:** low-poly with matte materials (flat shading), soft sky light and shadows, cone trees and icosahedron clouds (`library.ts`).
@@ -13,8 +13,8 @@ The titles are HTML on top of the 3D: red label, thick white title with the key 
 **Good for** physics, machines, vehicles, animals, objects and "how it works" with volume. **Not for** lots of text or flat diagrams (use Flat 2D).
 
 ## Steps for a video
-1. **Audio.** Put your audio at `videos/<topic>/audio.wav` (or `.mp3`/`.m4a`). If you don't have one, write `script.json` and run `node core/voice.ts videos/<topic>`.
-2. **Idea.** Tell the AI what you want to get across and, if you like, colors, tone or scenes. They end up in the `notes` field of `scenes.json`.
+1. **Audio.** Put your audio at `videos/<topic>/audio.wav` (or `.mp3`/`.m4a`). If you don't have one, write `src/script.json` and run `node core/voice.ts videos/<topic>`.
+2. **Idea.** Tell the AI what you want to get across and, if you like, colors, tone or scenes. They end up in the `notes` field of `src/scenes.json`.
 3. **Transcribe and analyze.**
    ```bash
    .venv/bin/python core/transcribe.py videos/<topic>
@@ -22,12 +22,12 @@ The titles are HTML on top of the 3D: red label, thick white title with the key 
    ```bash
    node core/analyze.ts videos/<topic>
    ```
-4. **World.** The AI designs the video's world in `videos/<topic>/plan.md` (its characters and objects with every state they go through, its sets, camera shots and effects), builds it in `videos/<topic>/world3d.ts` and tests it before there are scenes, with test shots listed in `world.json`:
+4. **World.** The AI designs the video's world in `videos/<topic>/src/plan.md` (its characters and objects with every state they go through, its sets, camera shots and effects), builds it in `videos/<topic>/src/world3d.ts` and tests it before there are scenes, with test shots listed in `src/world.json`:
    ```bash
    node core/world.ts videos/<topic>
    ```
-   It writes `world.png`, one panel per state, set and shot, and the AI fixes the world until every panel is right.
-5. **Scenes.** The AI cuts the audio into `videos/<topic>/scenes.json` (with `"style": "3d"` and `"fps": 30`), and `videos/<topic>/visuals3d.ts`, shaped as `defineVisuals({ id: { bg, build(w) } })`, only assembles the world for each scene. Validate the scenes and the types:
+   It writes `validation/world.png`, one panel per state, set and shot, and the AI fixes the world until every panel is right.
+5. **Scenes.** The AI cuts the audio into `videos/<topic>/src/scenes.json` (with `"style": "3d"` and `"fps": 30`), and `videos/<topic>/src/visuals3d.ts`, shaped as `defineVisuals({ id: { bg, build(w) } })`, only assembles the world for each scene. Validate the scenes and the types:
    ```bash
    node core/scenes.ts videos/<topic>
    ```
@@ -38,7 +38,7 @@ The titles are HTML on top of the 3D: red label, thick white title with the key 
    ```bash
    node core/storyboard.ts videos/<topic>
    ```
-   The AI checks `storyboard.png` and fixes it; you can ask for changes by panel number.
+   The AI checks `validation/storyboard.png` and fixes it; you can ask for changes by panel number.
 7. **Live-reload preview** (optional, with the audio):
    ```bash
    node core/preview.ts videos/<topic>
@@ -57,7 +57,7 @@ The apps cover part of the video with their interface: the top tabs, the caption
 The visible width is narrow: from 25 m away you see about 10 m across. Show long objects (a plane, a train) **three-quarter on**, not in profile. The titles take the top third, so aim the camera so the subject ends up between y 600 and y 1500: aiming higher moves the subject down in the frame. Moving the camera back makes everything smaller, and it's the fix when something touches the red zones.
 
 ## Without voice (a quick test)
-With no audio there's no `words.json`: `scenes.json` gives `"duration"` in seconds, every scene after the first its `"t0"` and every key its `"t"`, also in seconds. `scenes.ts`, `storyboard.ts` and `preview.ts` work the same; `render.ts` needs a voice. The setup prompt makes `videos/hello-3d/` this way.
+With no audio there's no `src/words.json`: `src/scenes.json` gives `"duration"` in seconds, every scene after the first its `"t0"` and every key its `"t"`, also in seconds. `scenes.ts`, `storyboard.ts` and `preview.ts` work the same; `render.ts` needs a voice. The setup prompt makes `videos/hello-3d/` this way.
 
 ## How a scene is written
 ```ts
@@ -77,7 +77,7 @@ defineVisuals({
 ```
 - `w.K('key')` returns when that word is said.
 - **The rule:** everything is posed from `t`, and the same `t` must give the same picture: frames are captured out of order. No `Math.random()`, no clocks, no `requestAnimationFrame`, and nothing that accumulates from one frame to the next (write `x = t * 2`, never `x += 0.1`).
-- Put helper functions inside the scene (or in `library.ts` if they're reusable): every video's `visuals3d.ts` shares one global scope in the type check.
+- Put helper functions inside the scene (or in `library.ts` if they're reusable): every video's `src/visuals3d.ts` shares one global scope in the type check.
 - A scene with no entry uses its type's generic scene from `LIBRARY`.
 
 ## A longer video: one shared set
@@ -102,7 +102,7 @@ p3Shots(SHOTS, init, (t, u, shot, s) => { S.hero.visible = true; shot.fn(t, u, s
 ## What you can ask for in the notes
 - **Colors:** each scene's `bg`, the `C3` palette in `library.ts` and the variables in `theme.css`.
 - **Typography:** `--font` in `theme.css`.
-- **Detail:** which objects get texture and which stay simple (it goes in `plan.md`).
+- **Detail:** which objects get texture and which stay simple (it goes in `src/plan.md`).
 
 ## Simple pieces (`library.ts`)
 Pieces: `p3Lights(w)` · `p3Ground` · `p3Runway` (`.advance(meters)`) · `p3Tree` · `p3Forest` · `p3Cloud` · `p3Plane` (`.glow(u)`) · `p3Airfoil` (a cross-section of a wing, `.glow(u)`) · `p3Airflow` (air as dotted lines, `.pose(t, start, speed, deflect)`) · `p3Arrow` (`.grow(u)`).

@@ -11,7 +11,7 @@ references (Nov 2026, scene detection on the downloaded shorts):
 | Kurzgesagt, "The world's most average person" (3.8 M) | 70 s | 11 | 6 s |
 | Kurzgesagt, "The deadliest thing in your kitchen" (5.3 M) | 67 s | 13 | 5 s |
 
-A new scene in `scenes.json` is a new **idea** (new title), not a new **shot**. The picture keeps flowing.
+A new scene in `src/scenes.json` is a new **idea** (new title), not a new **shot**. The picture keeps flowing.
 
 ## The moves they use, and how to do them here
 

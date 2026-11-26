@@ -1,6 +1,6 @@
 # Cartoon (2.5D): usage
 
-![example storyboard](../../videos/cartoon-demo/storyboard.png)
+![example storyboard](../../videos/cartoon-demo/validation/storyboard.png)
 
 **Flat 2D characters in a painted 3D world.** The characters are cartoon drawings: bean heads, stick limbs, a plum outline, 14 expressions and blinks on their own. They stand as cards that always turn toward the camera. The world is real 3D, built with code:
 - painted houses, cobbles, grass and stone
@@ -22,9 +22,9 @@ The look comes from the MIT short [The Bridge That Fell for a Song](https://gith
 
 ## Steps for a video
 The same as 3D (`styles/3d/USAGE.md`), with these changes:
-- `scenes.json` says `"style": "2.5d_cartoon"` and `"fps": 30`
-- the world goes in `videos/<topic>/world-cartoon.ts`
-- the scenes go in `videos/<topic>/visuals-cartoon.ts`
+- `src/scenes.json` says `"style": "2.5d_cartoon"` and `"fps": 30`
+- the world goes in `videos/<topic>/src/world-cartoon.ts`
+- the scenes go in `videos/<topic>/src/visuals-cartoon.ts`
 
 The commands don't change:
 ```bash
@@ -42,9 +42,9 @@ node core/render.ts videos/<topic>
 ```
 
 ## How it's written: one stage, one shot per scene
-The whole video normally happens in one set. Build it once in `world-cartoon.ts` and move the camera through it with `CT.shots`, one shot per scene. The full example, with no voice, is `videos/cartoon-demo/`.
+The whole video normally happens in one set. Build it once in `src/world-cartoon.ts` and move the camera through it with `CT.shots`, one shot per scene. The full example, with no voice, is `videos/cartoon-demo/`.
 ```ts
-// world-cartoon.ts: the set, built once (prefix every name with the topic: all videos share one global scope)
+// src/world-cartoon.ts: the set, built once (prefix every name with the topic: all videos share one global scope)
 const PN: { st?: ReturnType<typeof CT.stage> } = {};
 const pnInit = (w: World) => {
   const st = PN.st = CT.stage(w, { light: 'day' });
@@ -55,7 +55,7 @@ const pnInit = (w: World) => {
   CT.build(b, st);
   return st;
 };
-// visuals-cartoon.ts: each scene only places the camera, the light and the people at time t
+// src/visuals-cartoon.ts: each scene only places the camera, the light and the people at time t
 CT.shots([
   { id: 'hook', fn(t: number, u: number, s: Scene) {
     const st = PN.st!;

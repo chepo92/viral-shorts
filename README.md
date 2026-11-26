@@ -23,19 +23,19 @@ More styles are coming.
 audio (+ assets, notes) + style
  1. Transcribe    every word with its timing                core/transcribe.py   (faster-whisper, local)
  2. Analyze       phrases, pauses, numbers                  core/analyze.ts
- 3. World         characters (and their states), sets,      plan.md + world3d.ts / world-cartoon.ts / world.ts
-                  camera shots, tested with no scenes yet   core/world.ts -> world.png
- 4. Scenes        the AI cuts the audio into scenes.json    (the agent, validated with core/scenes.ts)
+ 3. World         characters (and their states), sets,      src/plan.md + src/world3d.ts / src/world-cartoon.ts / src/world.ts
+                  camera shots, tested with no scenes yet   core/world.ts -> validation/world.png
+ 4. Scenes        the AI cuts the audio into src/scenes.json (the agent, validated with core/scenes.ts)
  5. Storyboard    one frame per scene, checked by the AI    core/storyboard.ts  (+ live preview: core/preview.ts)
  6. Render        the style's framework                     core/render.ts
  7. Review        sync, loudness, text, cuts                core/review.ts
  → videos/<topic>/final.mp4 + report.md
 ```
 
-The contract is `scenes.json`: a list of scenes that point at **words** in the audio (not at seconds). The style turns that file into animation:
+The contract is `src/scenes.json`: a list of scenes that point at **words** in the audio (not at seconds). The style turns that file into animation:
 - its **library** ships generic scenes per type (question, object, process, comparison, stat, map, asset, closing);
-- the AI builds each video's **world** first (`videos/<topic>/world.ts`, `world3d.ts` in 3D, `world-cartoon.ts` in cartoon: its characters with their states, sets and camera shots) and tests it on its own with `core/world.ts`;
-- then each scene's **visuals** (`videos/<topic>/visuals.ts`, `visuals3d.ts` in 3D, `visuals-cartoon.ts` in cartoon) only assemble that world over the audio's timing.
+- the AI builds each video's **world** first (`videos/<topic>/src/world.ts`, `src/world3d.ts` in 3D, `src/world-cartoon.ts` in cartoon: its characters with their states, sets and camera shots) and tests it on its own with `core/world.ts`;
+- then each scene's **visuals** (`videos/<topic>/src/visuals.ts`, `src/visuals3d.ts` in 3D, `src/visuals-cartoon.ts` in cartoon) only assemble that world over the audio's timing.
 
 On top sits a **titles layer**: a label, a title whose key word gets highlighted when you say it, and a card with the stat.
 
@@ -83,9 +83,9 @@ One video, with your audio at `videos/my-topic/audio.wav`:
 ```bash
 .venv/bin/python core/transcribe.py videos/my-topic
 node core/analyze.ts videos/my-topic
-# (write videos/my-topic/plan.md, world.ts and world.json, or world3d.ts in 3D)
+# (write the video's files in videos/my-topic/src/: plan.md, world.ts and world.json, or world3d.ts in 3D)
 node core/world.ts videos/my-topic
-# (write videos/my-topic/scenes.json and visuals.ts, or visuals3d.ts in 3D)
+# (write videos/my-topic/src/scenes.json and src/visuals.ts, or src/visuals3d.ts in 3D)
 node core/scenes.ts videos/my-topic
 npm run typecheck
 node core/storyboard.ts videos/my-topic
@@ -96,7 +96,7 @@ To watch it moving with its audio: `node core/preview.ts videos/my-topic` opens 
 
 Transcription assumes Spanish; for another language add `--language en` (or its code) to `transcribe.py`.
 
-No recorded audio? `node core/voice.ts videos/my-topic` generates it from `script.json` with your cloned voice on a local [voicebox](http://127.0.0.1:17493) server, in a single take so the intonation flows.
+No recorded audio? `node core/voice.ts videos/my-topic` generates it from `src/script.json` with your cloned voice on a local [voicebox](http://127.0.0.1:17493) server, in a single take so the intonation flows.
 
 </details>
 
@@ -111,11 +111,15 @@ core/            transcribe, analyze, world (world test), scenes (contract), sco
 styles/          flat2d/ — adapter, engine, theme, library, INSTALL.md, USAGE.md
                  3d/ — adapter, engine, theme, library (simple pieces), detail (textures, fur, shared set), INSTALL.md, USAGE.md
                  2.5d_cartoon/ — the 3D engine plus src/ (drawn characters, ink, lens blur, grade, painted world), INSTALL.md, USAGE.md
-videos/<topic>/  audio.wav, plan.md, world.ts, world3d.ts or world-cartoon.ts, world.json, world.png, scenes.json, visuals.ts, visuals3d.ts or visuals-cartoon.ts, storyboard.png, final.mp4, report.md
+videos/<topic>/  audio.wav, final.mp4, report.md — the audio, the video and the review stay here
+  src/           the editable/generated text of the video: scenes.json, words.json, analysis.json, plan.md, world.json, world.ts / world3d.ts / world-cartoon.ts / world-sci.ts, visuals.ts / visuals3d.ts / visuals-cartoon.ts / visuals-sci.ts, script.json, assets/
+  validation/    the validation sheets: storyboard.png, storyboard.md, world.png, world.md
                  blue-sky/, aviones/, detail-demo/ (simple + textured 3D, no voice) and cartoon-demo/ (cartoon, no voice) are the examples; hello/, hello-3d/ and hello-cartoon/ are the setups' test animations (made on your computer)
 prompts/         setup-flat2d.md, setup-3d.md, setup-2.5d_cartoon.md, production.md
 CLAUDE.md / AGENTS.md           what the agent reads in every chat here: a short request with an audio runs the whole production process
 ```
+
+Videos made before this layout don't have `src/` or `validation/` and still work with the old paths at the video's root.
 
 ## References
 

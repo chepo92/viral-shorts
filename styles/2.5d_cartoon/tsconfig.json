@@ -13,5 +13,5 @@
     "types": ["gsap"]
   },
   "include": ["../3d/globals.d.ts", "three-global.d.ts", "globals.d.ts", "../3d/library.ts", "../3d/detail.ts", "../3d/engine.ts", "src/*.ts",
-    "../../videos/*/world-cartoon.ts", "../../videos/*/visuals-cartoon.ts"]
+    "../../videos/*/world-cartoon.ts", "../../videos/*/visuals-cartoon.ts", "../../videos/*/src/world-cartoon.ts", "../../videos/*/src/visuals-cartoon.ts"]
 }

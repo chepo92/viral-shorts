@@ -27,14 +27,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plan, Words } from './types.ts';
 import { AMBIENCE, MOODS, SFX } from './score.ts';
+import { srcDir, srcFile } from './paths.ts';
 
 const dir = process.argv[2];
 if (!dir) { console.error('usage: node core/scenes.ts videos/<topic>'); process.exit(2); }
 const ROOT = path.resolve(dir), REPO = path.resolve(import.meta.dirname, '..');
-const file = path.join(ROOT, 'scenes.json');
+const file = srcFile(ROOT, 'scenes.json');
 const E: Plan = JSON.parse(fs.readFileSync(file, 'utf8'));
-const silent = !fs.existsSync(path.join(ROOT, 'words.json'));
-const P: Words = silent ? { duration: E.duration, words: [] } : JSON.parse(fs.readFileSync(path.join(ROOT, 'words.json'), 'utf8'));
+const silent = !fs.existsSync(srcFile(ROOT, 'words.json'));
+const P: Words = silent ? { duration: E.duration, words: [] } : JSON.parse(fs.readFileSync(srcFile(ROOT, 'words.json'), 'utf8'));
 const TYPES = ['question', 'object', 'process', 'comparison', 'stat', 'map', 'asset', 'closing'];
 // the cut lands IN THE PAUSE before the new idea (up to 0.25 s before its first word): the previous scene
 // gets the whole pause to finish, and the new one arrives a hair before the word (it feels on time)
@@ -55,7 +56,7 @@ S.forEach((s, k) => {
   else { const w = at(s.from, s.id), prev = s.from ? W[s.from - 1] : undefined; s.t0 = +Math.max(prev ? prev.t1 + 0.04 : 0, w - BEFORE).toFixed(3); }
   if (s.highlight && s.title && !s.title.toLowerCase().includes(s.highlight.toLowerCase())) err.push(`${s.id}: "highlight" (${s.highlight}) is not in the title`);
   if (s.title && s.title.length > 48) warn.push(`${s.id}: long title (${s.title.length} characters): ≤ 40 works better in 9:16`);
-  if (s.asset && !fs.existsSync(path.join(ROOT, 'assets', s.asset))) err.push(`${s.id}: assets/${s.asset} does not exist`);
+  if (s.asset && !fs.existsSync(path.join(srcDir(ROOT), 'assets', s.asset))) err.push(`${s.id}: assets/${s.asset} does not exist`);
   if (s.mood && !MOODS[s.mood]) err.push(`${s.id}: unknown mood "${s.mood}" (${Object.keys(MOODS).join(', ')})`);
   for (const a of s.ambience || []) if (!AMBIENCE[a]) err.push(`${s.id}: unknown ambience "${a}" (${Object.keys(AMBIENCE).join(', ')})`);
   for (const c of s.keys || []) if (c.sfx && !SFX[c.sfx]) err.push(`${s.id}.${c.id}: unknown sfx "${c.sfx}" (${Object.keys(SFX).join(', ')})`);

@@ -6,6 +6,8 @@ export interface Word { w: string; t0: number; t1: number }
 export interface Words { duration: number; language?: string; text?: string; words: Word[] }
 
 // scenes.json (written by the agent, stamped with t0/t1/t by scenes.ts)
+// A style is a folder in styles/. Keep this list in sync when a new official style is added.
+export type StyleName = 'flat2d' | '3d' | '2.5d_cartoon' | 'sciviz-2d' | 'biosci-2d' | '8bit';
 export type SceneType = 'question' | 'object' | 'process' | 'comparison' | 'stat' | 'map' | 'asset' | 'closing';
 export interface Key { id: string; at?: number; t: number; sfx?: string }   // at: word index (t in seconds when there's no voice); sfx: a sound effect at that moment (core/score.ts)
 export interface Scene {
@@ -25,7 +27,7 @@ export interface Scene {
   t0: number;
   t1: number;
 }
-export interface Plan { style: string; fps: number; format: string; notes?: string; duration: number; scenes: Scene[];
+export interface Plan { style: StyleName; fps: number; format: string; notes?: string; duration: number; scenes: Scene[];
   music?: { bpm?: number; key?: string } }   // the soundtrack's tempo and key (default 96 BPM in D)
 
 // script.json (only when the voice is generated with voice.ts)

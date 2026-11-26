@@ -25,7 +25,7 @@ cd styles/3d && npm install
 ```bash
 npx hyperframes --version
 ```
-It should answer `0.8.166`. Three.js (bundled by esbuild into one script) and GSAP go from `node_modules` into the project, so the render downloads nothing from the internet. `engine.ts`, `library.ts`, `detail.ts` and each video's `visuals3d.ts` go into `project/` as plain `.js`: esbuild strips their types.
+It should answer `0.8.166`. Three.js (bundled by esbuild into one script) and GSAP go from `node_modules` into the project, so the render downloads nothing from the internet. `engine.ts`, `library.ts`, `detail.ts` and each video's `src/visuals3d.ts` go into `project/` as plain `.js`: esbuild strips their types.
 
 ## Check that it works
 From the root, build the example's storyboard (the example ships without its voice, so it isn't rendered to MP4):

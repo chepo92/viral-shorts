@@ -25,7 +25,7 @@ cd styles/flat2d && npm install
 ```bash
 npx hyperframes --version
 ```
-It should answer `0.8.166`. GSAP is copied from `node_modules` into the project (`project/gsap.min.js`), so the render downloads nothing from the internet. `engine.ts`, `library.ts` and each video's `visuals.ts` go into `project/` as plain `.js`: esbuild strips their types.
+It should answer `0.8.166`. GSAP is copied from `node_modules` into the project (`project/gsap.min.js`), so the render downloads nothing from the internet. `engine.ts`, `library.ts` and each video's `src/visuals.ts` go into `project/` as plain `.js`: esbuild strips their types.
 
 ## Check that it works
 From the root, build the example's storyboard (the example ships without its voice, so it isn't rendered to MP4):

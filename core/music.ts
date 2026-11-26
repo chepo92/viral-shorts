@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plan } from './types.ts';
 import { MOODS, SCALES, TYPE_MOOD, type Mood, type Wave } from './score.ts';
+import { srcFile } from './paths.ts';
 
 const argv = process.argv.slice(2);
 const opt = (k: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : undefined; };
@@ -23,7 +24,7 @@ const bpmArg = opt('--bpm'), keyArg = opt('--key');
 const DIR = argv[0];
 if (!DIR) { console.error('usage: node core/music.ts videos/<topic> [--bpm 96] [--key D]'); process.exit(2); }
 const VIDEO = path.resolve(DIR);
-const E: Plan = JSON.parse(fs.readFileSync(path.join(VIDEO, 'scenes.json'), 'utf8'));
+const E: Plan = JSON.parse(fs.readFileSync(srcFile(VIDEO, 'scenes.json'), 'utf8'));
 if (E.duration == null || E.scenes.some((s) => s.t0 == null)) { console.error('scenes.json has no timings: run node core/scenes.ts first'); process.exit(1); }
 const BPM = Number(bpmArg ?? E.music?.bpm ?? 96);
 const km = /^([A-G])(#|s|b)?$/.exec(keyArg ?? E.music?.key ?? 'D');

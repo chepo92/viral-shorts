@@ -13,6 +13,9 @@ videos/*/render/
 videos/*/storyboard/
 videos/*/world/
 videos/*/world.md
+# the world test is disposable in the new layout too (storyboard.png stays trackable: examples embed it)
+videos/*/validation/world.png
+videos/*/validation/world.md
 videos/*/review/
 videos/*/voice/
 videos/*/render.log

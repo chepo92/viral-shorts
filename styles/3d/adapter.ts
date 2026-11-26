@@ -1,6 +1,6 @@
 // 3D: HyperFrames + Three.js. Same interface as every other style:
 //   build(video): writes project/index.html (one canvas, one <section class="clip"> per scene for the titles) + Three.js, GSAP,
-//     engine, library, detail and the video's world3d.ts + visuals3d.ts (the browser can't read TypeScript: esbuild strips the types into project/)
+//     engine, library, detail and the video's src/world3d.ts + src/visuals3d.ts (the browser can't read TypeScript: esbuild strips the types into project/)
 //   frames(video, times, dir): `hyperframes snapshot`    video(video): `hyperframes render` -> MP4 (mix.ts adds the audio)
 //   texts(video): `hyperframes check` (text out of frame, overlaps, contrast)
 //   preview(video): builds and reuses the `hyperframes preview` server if it's running (it reloads by itself), or starts it in the background
@@ -12,6 +12,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import type * as Esbuild from 'esbuild';
 import type { Adapter, Plan, Words } from '../../core/types.ts';
+import { srcDir, srcFile } from '../../core/paths.ts';
 
 const ENGINE = import.meta.dirname;   // engine.ts, library.ts, detail.ts and theme.css live here
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -45,7 +46,7 @@ const previewStatus = (): { port: number } | null => {
 const adapter: Adapter = {
   engine: F.engine,
   build(v) {
-    const E: Plan = JSON.parse(fs.readFileSync(path.join(v, 'scenes.json'), 'utf8')), wf = path.join(v, 'words.json');
+    const E: Plan = JSON.parse(fs.readFileSync(srcFile(v, 'scenes.json'), 'utf8')), wf = srcFile(v, 'words.json');
     const P: Words = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, 'utf8')) : { duration: E.duration, words: [] };   // no voice: a silent animation
     fs.mkdirSync(PROJ, { recursive: true });
     fs.copyFileSync(path.join(HERE, 'node_modules', 'gsap', 'dist', 'gsap.min.js'), path.join(PROJ, 'gsap.min.js'));
@@ -55,9 +56,9 @@ const adapter: Adapter = {
     for (const f of ['engine', 'library', 'detail']) fs.writeFileSync(path.join(PROJ, `${f}.js`), toJs(ESB(), path.join(ENGINE, `${f}.ts`)));
     const extra = F.extra ? F.extra(PROJ) : [];
     // the video's world (reusable pieces, their states, sets, camera moves) and its scenes
-    for (const [src, out] of [[F.world, 'world.js'], [F.visuals, 'visuals.js']]) { const f = path.join(v, src); fs.writeFileSync(path.join(PROJ, out), fs.existsSync(f) ? toJs(ESB(), f) : ''); }
+    for (const [src, out] of [[F.world, 'world.js'], [F.visuals, 'visuals.js']]) { const f = srcFile(v, src); fs.writeFileSync(path.join(PROJ, out), fs.existsSync(f) ? toJs(ESB(), f) : ''); }
     fs.rmSync(path.join(PROJ, 'assets'), { recursive: true, force: true });
-    if (fs.existsSync(path.join(v, 'assets'))) fs.cpSync(path.join(v, 'assets'), path.join(PROJ, 'assets'), { recursive: true });
+    if (fs.existsSync(path.join(srcDir(v), 'assets'))) fs.cpSync(path.join(srcDir(v), 'assets'), path.join(PROJ, 'assets'), { recursive: true });
     const voice = ['mix.wav', 'audio.wav'].find((f) => fs.existsSync(path.join(v, f)));
     fs.rmSync(path.join(PROJ, 'voice.wav'), { force: true });
     if (voice) fs.copyFileSync(path.join(v, voice), path.join(PROJ, 'voice.wav'));   // to hear it in the preview; the final render remixes it
@@ -109,7 +110,7 @@ ${extra.map((f) => `    <script src="${f}"></script>\n`).join('')}    <script sr
   },
   video(v) {
     const out = path.join(v, 'render', 'silent.mp4'); fs.mkdirSync(path.dirname(out), { recursive: true });
-    const r = hf(['render', 'project', '--output', out, '--fps', String(JSON.parse(fs.readFileSync(path.join(v, 'scenes.json'), 'utf8')).fps || 30), '--quality', 'high'], { stdio: 'inherit' });
+    const r = hf(['render', 'project', '--output', out, '--fps', String(JSON.parse(fs.readFileSync(srcFile(v, 'scenes.json'), 'utf8')).fps || 30), '--quality', 'high'], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('the render failed');
     return out;
   },

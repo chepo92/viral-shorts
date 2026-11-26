@@ -3,7 +3,7 @@
 //   usage: node core/voice.ts videos/<topic> [--server http://127.0.0.1:17493] [--profile "My voice"] [--per-line]
 //   By default it generates the WHOLE script in ONE take: the intonation flows between sentences (with --per-line, one take per
 //   line joined with pauses: handy to redo a single line, but it sounds choppier).
-// reads  videos/<topic>/script.json:
+// reads  videos/<topic>/src/script.json:
 //   { "language": "es", "lead": 0.6, "tail": 1.2, "lines": [ { "id": "hook", "text": "...", "pause": 0.35 }, ... ] }
 // writes videos/<topic>/voice/take.wav (or voice/<id>.wav per line; reused if the text didn't change)
 //   and videos/<topic>/audio.wav (48 kHz mono: the lines with their pauses) -> the pipeline's input.
@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Script } from './types.ts';
+import { srcFile } from './paths.ts';
 
 const argv = process.argv.slice(2);
 const opt = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
@@ -20,7 +21,7 @@ const PROFILE = opt('--profile', process.env.VOICEBOX_PROFILE || 'My voice');
 const DIR = argv[0];
 if (!DIR) { console.error('usage: node core/voice.ts videos/<topic> [--profile "My voice"]'); process.exit(2); }
 const ROOT = path.resolve(DIR), VDIR = path.join(ROOT, 'voice'), SR = 48000;
-const G: Script = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8'));
+const G: Script = JSON.parse(fs.readFileSync(srcFile(ROOT, 'script.json'), 'utf8'));
 fs.mkdirSync(VDIR, { recursive: true });
 
 const api = async (p: string, init?: RequestInit) => { const r = await fetch(SERVER + p, init); if (!r.ok) throw new Error(`${p}: HTTP ${r.status} ${await r.text()}`); return r; };

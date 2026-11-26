@@ -2,7 +2,7 @@
 """Pipeline step 1: the audio -> every word with its timing (faster-whisper, local, multilingual).
    usage: .venv/bin/python core/transcribe.py videos/<topic> [--model small] [--language es]
    reads  videos/<topic>/audio.wav (or audio.mp3 / audio.m4a)
-   writes videos/<topic>/words.json: { duration, language, text, words: [{ w, t0, t1 }] }
+   writes videos/<topic>/src/words.json: { duration, language, text, words: [{ w, t0, t1 }] }
    If script.json exists, its text is passed to the recognizer as a hint (better spelling of names and numbers)."""
 import json
 import os
@@ -20,11 +20,12 @@ def main():
     if not args:
         print(__doc__); sys.exit(2)
     root = args[0]
+    src = os.path.join(root, 'src') if os.path.isdir(os.path.join(root, 'src')) else root
     audio = next((os.path.join(root, f) for f in ('audio.wav', 'audio.mp3', 'audio.m4a') if os.path.exists(os.path.join(root, f))), None)
     if not audio:
         print('no audio.wav / audio.mp3 / audio.m4a in', root); sys.exit(1)
     hint = None
-    sp = os.path.join(root, 'script.json')
+    sp = os.path.join(src, 'script.json')
     if os.path.exists(sp):
         hint = ' '.join(l['text'] for l in json.load(open(sp, encoding='utf-8'))['lines'])
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio],
@@ -44,7 +45,7 @@ def main():
             if t:
                 words.append({'w': t, 't0': round(w.start, 3), 't1': round(w.end, 3)})
     out = {'duration': round(dur, 3), 'language': language, 'text': ' '.join(p['w'] for p in words), 'words': words}
-    with open(os.path.join(root, 'words.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(src, 'words.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(f'words.json: {len(words)} words, {dur:.2f} s (model {model}, language {language})')
 

@@ -1,5 +1,5 @@
 // Flat 2D: HyperFrames (HTML + SVG + GSAP). Same interface as every other style:
-//   build(video): writes project/index.html (one <section class="clip"> per scene) + engine, library and the video's world.ts + visuals.ts
+//   build(video): writes project/index.html (one <section class="clip"> per scene) + engine, library and the video's src/world.ts + src/visuals.ts
 //     (the browser can't read TypeScript: esbuild strips the types and writes plain .js into project/)
 //   frames(video, times, dir): `hyperframes snapshot`    video(video): `hyperframes render` -> MP4 (mix.ts adds the audio)
 //   texts(video): `hyperframes check` (text out of frame, overlaps, contrast)
@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { transformSync } from 'esbuild';
 import type { Adapter, Plan, Words } from '../../core/types.ts';
+import { srcDir, srcFile } from '../../core/paths.ts';
 
 const HERE = import.meta.dirname, PROJ = path.join(HERE, 'project');
 const HF = path.join(HERE, 'node_modules', '.bin', process.platform === 'win32' ? 'hyperframes.cmd' : 'hyperframes');
@@ -25,15 +26,15 @@ const toJs = (file: string) => transformSync(fs.readFileSync(file, 'utf8'), { lo
 const adapter: Adapter = {
   engine: 'HyperFrames (HTML + GSAP)',
   build(v) {
-    const E: Plan = JSON.parse(fs.readFileSync(path.join(v, 'scenes.json'), 'utf8')), wf = path.join(v, 'words.json');
+    const E: Plan = JSON.parse(fs.readFileSync(srcFile(v, 'scenes.json'), 'utf8')), wf = srcFile(v, 'words.json');
     const P: Words = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, 'utf8')) : { duration: E.duration, words: [] };   // no voice: a silent animation
     fs.mkdirSync(PROJ, { recursive: true });
     fs.copyFileSync(path.join(HERE, 'node_modules', 'gsap', 'dist', 'gsap.min.js'), path.join(PROJ, 'gsap.min.js'));
     fs.copyFileSync(path.join(HERE, 'theme.css'), path.join(PROJ, 'theme.css'));
     for (const f of ['engine', 'library']) fs.writeFileSync(path.join(PROJ, `${f}.js`), toJs(path.join(HERE, `${f}.ts`)));
     // the video's world (reusable pieces, their states, sets) and its scenes
-    for (const [src, out] of [['world.ts', 'world.js'], ['visuals.ts', 'visuals.js']]) { const f = path.join(v, src); fs.writeFileSync(path.join(PROJ, out), fs.existsSync(f) ? toJs(f) : ''); }
-    if (fs.existsSync(path.join(v, 'assets'))) fs.cpSync(path.join(v, 'assets'), path.join(PROJ, 'assets'), { recursive: true });
+    for (const [src, out] of [['world.ts', 'world.js'], ['visuals.ts', 'visuals.js']]) { const f = srcFile(v, src); fs.writeFileSync(path.join(PROJ, out), fs.existsSync(f) ? toJs(f) : ''); }
+    if (fs.existsSync(path.join(srcDir(v), 'assets'))) fs.cpSync(path.join(srcDir(v), 'assets'), path.join(PROJ, 'assets'), { recursive: true });
     const voice = ['mix.wav', 'audio.wav'].find((f) => fs.existsSync(path.join(v, f)));
     if (voice) fs.copyFileSync(path.join(v, voice), path.join(PROJ, 'voice.wav'));   // to hear it in the preview; the final render remixes it
     const D = E.duration.toFixed(3);
@@ -81,7 +82,7 @@ ${voice ? `      <audio id="voice" src="voice.wav" data-start="0" data-duration=
   },
   video(v) {
     const out = path.join(v, 'render', 'silent.mp4'); fs.mkdirSync(path.dirname(out), { recursive: true });
-    const r = hf(['render', 'project', '--output', out, '--fps', String(JSON.parse(fs.readFileSync(path.join(v, 'scenes.json'), 'utf8')).fps || 30), '--quality', 'high'], { stdio: 'inherit' });
+    const r = hf(['render', 'project', '--output', out, '--fps', String(JSON.parse(fs.readFileSync(srcFile(v, 'scenes.json'), 'utf8')).fps || 30), '--quality', 'high'], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('the render failed');
     return out;
   },
