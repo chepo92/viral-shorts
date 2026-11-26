@@ -1,0 +1,17 @@
+{
+  // The browser side: theme, library, engine and each video's world.ts + visuals.ts are plain scripts that share
+  // globals (esbuild strips the types before the page loads them).
+  // Only videos/test-8bit is included: it uses the PIX globals, not flat2d's (both styles use world.ts/visuals.ts).
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "module": "preserve",
+    "moduleDetection": "legacy",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["gsap"]
+  },
+  "include": ["globals.d.ts", "theme.ts", "library.ts", "engine.ts", "../../videos/test-8bit/world.ts", "../../videos/test-8bit/visuals.ts", "../../videos/test-8bit/src/world.ts", "../../videos/test-8bit/src/visuals.ts"]
+}

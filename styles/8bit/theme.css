@@ -1,0 +1,46 @@
+/* =====================================================================
+   8-bit — HTML layer. No anti-aliasing anywhere: every glyph and border stays crisp.
+   Colors mirror theme.ts (PIX). Pixel fonts fall back to monospaced system fonts.
+   ===================================================================== */
+:root {
+  --bg: #121A42; --ink: #FFF3D6; --ink-soft: #8E9BB8;
+  --accent: #FFC23C; --accent-text: #080B1C;
+  --label: #0E1638; --label-border: #5B2E86;
+  --card: #0E1638; --card-border: #5B2E86; --card-text: #FFF3D6; --stat: #FFC23C;
+  --font: "Press Start 2P", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+html, body { margin: 0; background: #000; }
+#root {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: var(--font); color: var(--ink);
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  -webkit-font-smoothing: none; font-smooth: never;
+}
+.clip { position: absolute; inset: 0; }
+.scene { overflow: hidden; }
+.art, .art > svg {
+  position: absolute; inset: 0; width: 1080px; height: 1920px;
+  shape-rendering: crispEdges; image-rendering: pixelated;
+}
+.titles { position: absolute; inset: 0; pointer-events: none; }
+.label { position: absolute; top: 202px; left: 540px; transform: translateX(-50%);
+  background: var(--label); color: var(--ink); border: 6px solid var(--label-border);
+  box-shadow: 6px 6px 0 #080B1C; padding: 14px 22px; white-space: nowrap;
+  font: 22px/1 var(--font); letter-spacing: 2px; }
+.title { position: absolute; top: 292px; left: 110px; width: 860px; display: flex; flex-wrap: wrap; justify-content: center;
+  column-gap: 18px; row-gap: 8px; font-weight: 700; font-size: 62px; line-height: 1.3;
+  color: var(--ink); text-align: center; text-shadow: 6px 6px 0 #080B1C; }
+.title.long { font-size: 50px; }
+.word { position: relative; display: inline-block; isolation: isolate; }
+.word .box { position: absolute; left: -10px; right: -10px; top: 4px; bottom: -4px;
+  background: var(--accent); border: 4px solid #080B1C; box-shadow: 6px 6px 0 #080B1C;
+  z-index: -1; transform-origin: left center; }
+/* the highlighted word becomes dark text on a gold box: its white-text shadow would black it out */
+.word.hl { color: var(--ink); text-shadow: none; }
+.card { position: absolute; left: 110px; width: 860px; height: 170px; top: 1400px;
+  background: var(--card); border: 6px solid var(--card-border); box-shadow: 12px 12px 0 #080B1C;
+  display: flex; align-items: center; gap: 30px; padding: 0 36px; box-sizing: border-box; }
+.card .value { font-size: 72px; font-weight: 700; color: var(--stat); white-space: nowrap; font-family: var(--font-mono); }
+.card .text { font-size: 32px; font-weight: 700; color: var(--card-text); line-height: 1.2; font-family: var(--font-body); }
